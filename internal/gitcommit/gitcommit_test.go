@@ -1104,8 +1104,8 @@ func TestTheSmallCurrentModelOfEachProvider(t *testing.T) {
 	eq(t, pickModel("codex", ids("gpt-5.6-luna", "gpt-5.6-terra", "gpt-6-luna", "gpt-6-astra")), "gpt-6-luna")
 	eq(t, pickModel("codex", ids("gpt-6-luna", "gpt-6.1-luna", "gpt-6.1-sol")), "gpt-6.1-luna")
 	eq(t, pickModel("codex", nil), "", "no listing: the CLI's own default")
-	eq(t, pickModel("agy", ids("gemini-4-argon-high", "gemini-3.8-flash-low", "gemini-3.5-flash-lite")), "gemini-3.5-flash-lite")
-	eq(t, pickModel("agy", ids("gemini-4-argon-low", "gemini-3.8-flash-high", "gemini-3.8-flash-low", "gemini-3.8-flash-medium")),
+	eq(t, pickModel("agy", ids("gemini-4-neon-high", "gemini-3.8-flash-low", "gemini-3.5-flash-lite")), "gemini-3.5-flash-lite")
+	eq(t, pickModel("agy", ids("gemini-4-neon-low", "gemini-3.8-flash-high", "gemini-3.8-flash-low", "gemini-3.8-flash-medium")),
 		"gemini-3.8-flash-low")
 	eq(t, pickModel("agy", ids("gemini-4-hydrogen-high", "gemini-4-hydrogen-low", "gemini-3.8-flash-low")),
 		"gemini-4-hydrogen-low", "Hydrogen, Gemini 4's small model, before 3.8 Flash")

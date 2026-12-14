@@ -73,7 +73,7 @@ func fakeCLI(name string, args []string) int {
 			"(%.2f of 50 covered in plan)\nBonus credits:\n0.00/100 credits used, expires in 20 days\n", int(spent*2), spent)
 		return 0
 	case name == "agy" && first == "models":
-		fmt.Println(strings.ReplaceAll(fakeSetting("AGY_MODELS", "gemini-4-argon-high,gemini-4-argon-medium,gemini-4-argon-low,"+
+		fmt.Println(strings.ReplaceAll(fakeSetting("AGY_MODELS", "gemini-4-neon-high,gemini-4-neon-medium,gemini-4-neon-low,"+
 			"gemini-3.1-pro-high,gemini-3.8-flash-medium,gemini-3.8-flash-high,gemini-3.5-flash-lite"), ",", "\n"))
 		return 0
 	case name == "codex" && first == "app-server":

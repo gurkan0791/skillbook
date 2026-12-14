@@ -40,7 +40,7 @@ research/2026-11-13-is-sodium-ion-ready-to-replace-lfp-in-grid-storage/
   | Degree | Team | Researchers run on | Reviewer runs on | Cycles |
   |---|---|---|---|---|
   | `low` | 2 researchers + 1 reviewer; you write | fast models (Sonnet, GPT-6.2 Sol, Gemini 4 Hydrogen) | the strongest | 1 |
-  | `medium` | 3 researchers + 1 reviewer + 1 writer | thorough models (Opus, GPT-6.2 Astra, Gemini 4 Neon) | the strongest | up to 2 |
+  | `medium` | 3 researchers + 1 reviewer + 1 writer | thorough models (Opus, GPT-6.3 Astra, Gemini 4 Neon) | the strongest | up to 2 |
   | `hard` | 3 researchers + 1 reviewer + a second panel + 1 writer | the strongest (Fable high, Astra high, Carbon or Neon high) | the strongest | up to 3 |
 
 - **The question sets the head count.** The degree sets the models and the depth; the

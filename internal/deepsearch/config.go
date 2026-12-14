@@ -78,17 +78,17 @@ var providers = []provider{
 	{name: "claude", label: "Claude Code", bins: []string{"claude"}, signIn: "run `claude` and use /login",
 		tiers: map[string][2]string{"top": {"fable", "high"}, "deep": {"opus"}, "fast": {"sonnet"}}}, // its aliases always name the current model
 	{name: "codex", label: "Codex", bins: []string{"codex"}, signIn: "codex login",
-		tiers: map[string][2]string{"top": {"gpt-6.2-astra", "high"}, "deep": {"gpt-6.2-astra", "medium"}, "fast": {"gpt-6.2-sol", "medium"}},
+		tiers: map[string][2]string{"top": {"gpt-6.3-astra", "high"}, "deep": {"gpt-6.3-astra", "medium"}, "fast": {"gpt-6.2-sol", "medium"}},
 		match: map[string][][]string{"top": {{"astra"}}, "deep": {{"astra"}, {"sol"}}, "fast": {{"sol"}, {"terra"}}}},
 	{name: "agy", label: "Antigravity", bins: []string{"agy"}, signIn: "run `agy` once and sign in",
-		// Argon and 3.8 Flash left personal plans on 2026-11-30; Hydrogen is Gemini 4's fast model
+		// Argon (retired, never used) and 3.8 Flash left personal plans on 2026-11-30; Hydrogen is the fast model
 		tiers: map[string][2]string{"top": {"gemini-4-carbon", "high"}, "deep": {"gemini-4-neon", "medium"}, "fast": {"gemini-4-hydrogen", "high"}},
-		match: map[string][][]string{"top": {{"karbon"}, {"carbon"}, {"neon"}, {"argon"}}, "deep": {{"neon"}, {"argon"}, {"3.1-pro"}},
+		match: map[string][][]string{"top": {{"karbon"}, {"carbon"}, {"neon"}}, "deep": {{"neon"}, {"3.1-pro"}},
 			"fast": {{"3.1-pro"}, {"hydrogen"}, {"flash"}}},
-		never: []string{"lite", "orchestrator"}},
+		never: []string{"lite", "orchestrator", "argon"}},
 	{name: "kiro", label: "Kiro", bins: []string{"kiro-cli"}, signIn: "kiro-cli login",
 		tiers: map[string][2]string{"fast": {"auto"}},
-		match: map[string][][]string{"top": {{"fable"}, {"mythos"}, {"opus"}, {"astra"}, {"karbon"}, {"neon"}, {"argon"}},
+		match: map[string][][]string{"top": {{"fable"}, {"mythos"}, {"opus"}, {"astra"}, {"karbon"}, {"carbon"}, {"neon"}},
 			"deep": {{"opus"}, {"sonnet"}}, "fast": {{"sonnet"}, {"terra"}}}},
 }
 

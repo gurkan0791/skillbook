@@ -83,7 +83,7 @@ func fakeCLI(name string, args []string) int {
 	}
 	if name == "agy" && len(args) > 0 && args[0] == "models" {
 		fmt.Println("Fetching available models...")
-		for _, m := range list("FAKE_AGY_MODELS", "gemini-4-argon-high,gemini-3.8-flash-high,gemini-3.8-flash-low") {
+		for _, m := range list("FAKE_AGY_MODELS", "gemini-4-neon-high,gemini-3.8-flash-high,gemini-3.8-flash-low") {
 			fmt.Printf("%s\t%s\n", m, strings.ReplaceAll(m, "-", " "))
 		}
 		return 0

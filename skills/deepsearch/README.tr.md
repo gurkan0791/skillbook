@@ -41,7 +41,7 @@ research/2026-11-13-sodyum-iyon-sebeke-depolamada-lfp-nin-yerini-almaya/
   | Derece | Ekip | Araştırmacıların modeli | Hakemin modeli | Tur |
   |---|---|---|---|---|
   | `low` | 2 araştırmacı + 1 hakem; belgeyi sen yazarsın | hızlı modeller (Sonnet, GPT-6.2 Sol, Gemini 4 Hydrogen) | en güçlü | 1 |
-  | `medium` | 3 araştırmacı + 1 hakem + 1 yazar | derin modeller (Opus, GPT-6.2 Astra, Gemini 4 Neon) | en güçlü | en fazla 2 |
+  | `medium` | 3 araştırmacı + 1 hakem + 1 yazar | derin modeller (Opus, GPT-6.3 Astra, Gemini 4 Neon) | en güçlü | en fazla 2 |
   | `hard` | 3 araştırmacı + 1 hakem + ikinci panel + 1 yazar | en güçlüler (Fable high, Astra high, Carbon ya da Neon high) | en güçlü | en fazla 3 |
 
 - **Kişi sayısını soru belirler.** Derece modelleri ve derinliği belirler; orkestratör sorunun

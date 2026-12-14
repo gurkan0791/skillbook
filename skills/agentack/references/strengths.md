@@ -54,10 +54,11 @@ Each one below names what it rests on. "Inferred" means there is no direct bench
 - frontend 4, visual 4: Fable is second in the Frontend Code Arena; build work runs on Sonnet.
 - mechanical 4: Haiku 5.5 is the strongest small model on agentic work (Terminal-Bench 4.0 39.2%).
 
-**Codex** (GPT-6.2 Astra · GPT-6.2 Sol · GPT-6 Luna)
-- GPT-6.2 Astra and Sol (2026-11-17) replace GPT-6 Astra and 6.1 Sol where an account lists them.
-  The ratings below rest on the earlier models' evidence and are not raised until 6.2 has
-  independent numbers.
+**Codex** (GPT-6.3 Astra · GPT-6.2 Sol · GPT-6 Luna)
+- GPT-6.2 Astra and Sol (2026-11-17) replaced GPT-6 Astra and 6.1 Sol, and GPT-6.3 Astra
+  (2026-12-11) takes the Astra seat where an account lists it. The ratings below rest on the
+  earlier models' evidence and are not raised until the new models have independent numbers:
+  OpenAI's own Terminal-Bench 4.1 claim for 6.3 Astra is not enough.
 - decide 5: Astra is level with the other frontier models on the intelligence index and leads
   FrontierSWE 2.
 - plan 4, review 4: Astra plans and reviews (Sol only where an account has no Astra). It matches
@@ -70,8 +71,8 @@ Each one below names what it rests on. "Inferred" means there is no direct bench
   (16.4%): fine for rule-following batches, not for open-ended loops.
 
 **Antigravity** (Gemini 4 Carbon · Neon · Hydrogen)
-- Argon and 3.8 Flash left personal plans on 2026-11-30. The evidence below was gathered on
-  them; Neon and Hydrogen took their seats and the ratings are unchanged until they are reviewed.
+- Argon was retired and 3.8 Flash left personal plans on 2026-11-30; Argon is never used. The
+  evidence below was gathered on them; Neon and Hydrogen took their seats and the ratings are unchanged until they are reviewed.
 - visual 5: native image, video and PDF input; Argon places near the top of SWE-bench Multimodal.
 - decide 4, plan 4, review 4: Argon leads several reasoning and analysis boards (Vals index,
   DeepSWE 77.9%) and handles very long inputs well. Review is inferred from that.
@@ -101,6 +102,6 @@ widelai.com/blog/gemini-4-carbon-vs-opus-5-5-gpt-6-astra-fable-5-1-argon
 
 ## Keeping this current
 
-`RATINGS_REVIEWED` in `providers.py` carries the review date; `doctor` and `roster` point out when
-it is more than 90 days old. To update: change the `ratings` of a provider in `providers.py`, this
+`ratingsReviewed` in `internal/agentack/providers.go` carries the review date; `doctor` and `roster` point out when
+it is more than 90 days old. To update: change the `ratings` of a provider in `internal/agentack/adapters.go`, this
 table, the evidence line, and the date. A rating change needs a source or a described real run.

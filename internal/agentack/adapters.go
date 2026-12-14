@@ -91,10 +91,10 @@ func codex() *provider {
 		name: "codex", label: "Codex", vendor: "openai",
 		bins:      []string{"codex"},
 		conductor: true,
-		// GPT-6.2 Astra and Sol (2026-11-17) on paid plans; the listing picks the newest Astra,
+		// GPT-6.3 Astra (2026-12-11) and GPT-6.2 Sol (2026-11-17) on paid plans; the listing picks the newest Astra,
 		// Sol and Luna an account has, so an older one is still used where the newer is missing.
-		tiers: map[string]*Obj{"S4": obj("model", "gpt-6.2-astra", "effort", "high"),
-			"S3": obj("model", "gpt-6.2-astra", "effort", "medium"),
+		tiers: map[string]*Obj{"S4": obj("model", "gpt-6.3-astra", "effort", "high"),
+			"S3": obj("model", "gpt-6.3-astra", "effort", "medium"),
 			"S2": obj("model", "gpt-6.2-sol", "effort", "medium"),
 			"S1": obj("model", "gpt-6-luna", "effort", "low")},
 		match:             map[string][][]string{"S4": {{"astra"}}, "S3": {{"astra"}, {"sol"}}, "S2": {{"sol"}}, "S1": {{"luna"}}},
@@ -250,27 +250,27 @@ func antigravity() *provider {
 		bins:              []string{"agy"},
 		conductor:         true, // as a skill in the Antigravity app, IDE or CLI
 		image:             true, // Gemini image models through the agent
-		conductorKeywords: []string{"karbon", "carbon", "neon", "argon", "3.1-pro", "gemini-pro"},
+		conductorKeywords: []string{"karbon", "carbon", "neon", "3.1-pro", "gemini-pro"},
 		// Gemini is used where it is strong: analysis, review, long context and anything visual
-		// run on Gemini 4 Neon where the plan lists it (released 2026-11-18), else Argon; Karbon
-		// decides where the plan has it. Build runs on Neon, else Argon, at medium effort (3.1 Pro
-		// left individual plans in October 2026), mechanical work on Gemini 4 Hydrogen where
-		// listed, else 3.8 Flash, and both tiers are rated as a last resort. Flash-Lite class
-		// models and the Orchestrator agents in `agy models` are never used. Argon and 3.8 Flash
-		// left personal plans on 2026-11-30, so the defaults (used when the listing cannot be
-		// read) are Carbon for S4, Neon for S2-S3 and Hydrogen for S1.
+		// run on Gemini 4 Neon (released 2026-11-18); Carbon decides where the plan has it. Build
+		// runs on Neon at medium effort (3.1 Pro left individual plans in October 2026),
+		// mechanical work on Gemini 4 Hydrogen where listed, else 3.8 Flash, and both tiers are
+		// rated as a last resort. Flash-Lite class models and the Orchestrator agents in
+		// `agy models` are never used. Gemini 4 Argon was retired on 2026-11-30 and is never
+		// used, even where a listing still shows it. The defaults (used when the listing cannot
+		// be read) are Carbon for S4, Neon for S2-S3 and Hydrogen for S1.
 		tiers: map[string]*Obj{"S4": obj("model", "gemini-4-carbon", "effort", "high"),
 			"S3": obj("model", "gemini-4-neon", "effort", "high"),
 			"S2": obj("model", "gemini-4-neon", "effort", "medium"),
 			"S1": obj("model", "gemini-4-hydrogen", "effort", "medium")},
 		match: map[string][][]string{
-			"S4": {{"karbon"}, {"carbon"}, {"neon"}, {"argon"}},
-			"S3": {{"neon"}, {"argon"}, {"3.1-pro"}},
-			// build runs on Neon or Argon at medium; a Pro or Flash stand-in gets the high-effort variant
-			"S2": {{"neon"}, {"argon"}, {"3.1-pro", "high"}, {"3.1-pro"}, {"3.8-flash", "high"}, {"3.8-flash"}},
+			"S4": {{"karbon"}, {"carbon"}, {"neon"}},
+			"S3": {{"neon"}, {"3.1-pro"}},
+			// build runs on Neon at medium; a Pro or Flash stand-in gets the high-effort variant
+			"S2": {{"neon"}, {"3.1-pro", "high"}, {"3.1-pro"}, {"3.8-flash", "high"}, {"3.8-flash"}},
 			"S1": {{"hydrogen"}, {"3.8-flash"}, {"flash"}},
 		},
-		never: []string{"lite", "orchestrator"},
+		never: []string{"lite", "orchestrator", "argon"},
 		ratings: map[string]int{"decide": 4, "plan": 4, "review": 4, "visual": 5, "backend": 2, "frontend": 2,
 			"test": 2, "mechanical": 2},
 		probeMinutes: 15,
@@ -425,7 +425,7 @@ func kiro() *provider {
 		conductor: true, // as a skill in the Kiro IDE or CLI
 		// Kiro offers other vendors' models, so a conducting session is judged by the model's
 		// class and never by "auto", which hides which model is behind it.
-		conductorKeywords: []string{"opus", "fable", "mythos", "astra", "neon", "argon", "karbon"},
+		conductorKeywords: []string{"opus", "fable", "mythos", "astra", "neon", "karbon", "carbon"},
 		conductorHint:     "a named Opus-class model, not Auto",
 		tiers:             map[string]*Obj{"S2": obj("model", "auto"), "S1": obj("model", "auto")},
 		probeMinutes:      15,

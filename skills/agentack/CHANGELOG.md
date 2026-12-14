@@ -5,6 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semantic Ve
 ## [Unreleased]
 
 ### Changed
+- Codex's S3 and S4 default to GPT-6.3 Astra (released 2026-12-11); the listing still picks
+  the newest Astra an account has, so GPT-6.2 Astra serves where 6.3 is missing. Ratings are
+  unchanged until 6.3 has independent numbers
+- Gemini 4 Argon is retired (2026-11-30) and is never used, even where `agy models` still lists
+  it: Antigravity's S2 to S4 run on Neon or Carbon, and Argon no longer counts as a conducting
+  model in Antigravity or Kiro
 - The helper is rewritten in Go and is part of the skillbook program (`skillbook agentack …`).
   Agentack no longer needs Python and runs on Windows as well as macOS and Linux. Commands,
   options, JSON and the files under `.agentack/` and in the config folder are the same, so an

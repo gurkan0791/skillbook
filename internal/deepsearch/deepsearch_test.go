@@ -386,8 +386,8 @@ func TestModelsComeFromEachCLIListing(t *testing.T) {
 	_, d := k.cli("detect")
 	k.eq(tiersOf(d, "claude")["top"], object{"model": "fable", "effort": "high"})
 	k.eq(tiersOf(d, "codex")["deep"], object{"model": "gpt-6-astra", "effort": "medium"})
-	k.eq(tiersOf(d, "agy")["top"], object{"model": "gemini-4-argon-high"}, "the slug carries the effort")
-	k.eq(tiersOf(d, "agy")["deep"], object{"model": "gemini-4-argon-medium"})
+	k.eq(tiersOf(d, "agy")["top"], object{"model": "gemini-4-neon-high"}, "the slug carries the effort")
+	k.eq(tiersOf(d, "agy")["deep"], object{"model": "gemini-4-neon-medium"})
 	k.eq(tiersOf(d, "agy")["fast"], object{"model": "gemini-3.8-flash-high"}, "never a lite model")
 	k.eq(at(tiersOf(d, "kiro"), "top", "model"), "claude-opus-5.5", "newest version, not a preview")
 	k.eq(at(tiersOf(d, "kiro"), "fast", "model"), "claude-sonnet-5.5")
@@ -395,19 +395,19 @@ func TestModelsComeFromEachCLIListing(t *testing.T) {
 
 func TestAgyPrefersNeonWhereListed(t *testing.T) {
 	k := setup(t, true)
-	_, d := k.cliEnv(map[string]string{fakeEnv + "AGY_MODELS": "gemini-4-neon-high,gemini-4-neon-medium,gemini-4-argon-high," +
-		"gemini-4-argon-medium,gemini-pro-orchestrator-neon,gemini-3.8-flash-high"}, "detect")
-	k.eq(tiersOf(d, "agy")["top"], object{"model": "gemini-4-neon-high"})
+	_, d := k.cliEnv(map[string]string{fakeEnv + "AGY_MODELS": "gemini-4-argon-high,gemini-4-argon-medium,gemini-4-neon-high," +
+		"gemini-4-neon-medium,gemini-pro-orchestrator-neon,gemini-3.8-flash-high"}, "detect")
+	k.eq(tiersOf(d, "agy")["top"], object{"model": "gemini-4-neon-high"}, "Argon is retired, even where listed")
 	k.eq(tiersOf(d, "agy")["deep"], object{"model": "gemini-4-neon-medium"}, "never an Orchestrator agent")
 }
 
 func TestNewestCodexAndGemini4ModelsWin(t *testing.T) {
 	k := setup(t, true)
 	_, d := k.cliEnv(map[string]string{
-		fakeEnv + "CODEX_MODELS": "gpt-6-astra,gpt-6.2-astra,gpt-6.1-sol,gpt-6.2-sol,gpt-6-luna",
+		fakeEnv + "CODEX_MODELS": "gpt-6-astra,gpt-6.2-astra,gpt-6.3-astra,gpt-6.1-sol,gpt-6.2-sol,gpt-6-luna",
 		fakeEnv + "AGY_MODELS": "gemini-4-carbon-high,gemini-4-neon-high,gemini-4-neon-medium," +
 			"gemini-4-hydrogen-high,gemini-4-hydrogen-low,gemini-pro-orchestrator-argon"}, "detect")
-	k.eq(at(tiersOf(d, "codex"), "top", "model"), "gpt-6.2-astra")
+	k.eq(at(tiersOf(d, "codex"), "top", "model"), "gpt-6.3-astra")
 	k.eq(at(tiersOf(d, "codex"), "fast", "model"), "gpt-6.2-sol")
 	k.eq(tiersOf(d, "agy"), object{"top": object{"model": "gemini-4-carbon-high"}, "deep": object{"model": "gemini-4-neon-medium"},
 		"fast": object{"model": "gemini-4-hydrogen-high"}}, "Hydrogen once Flash is gone")
@@ -419,7 +419,7 @@ func TestAMissingModelIsDroppedAndASmallerOneStandsInWithFullEffort(t *testing.T
 	codex := items(d["providers"])[1]
 	k.eq(codex["name"], "codex")
 	k.eq(at(codex, "tiers", "top"), nil)
-	k.eq(codex["unavailable"], object{"top": "gpt-6.2-astra"})
+	k.eq(codex["unavailable"], object{"top": "gpt-6.3-astra"})
 	k.eq(at(codex, "tiers", "deep"), object{"model": "gpt-6.1-sol", "effort": "high"})
 }
 

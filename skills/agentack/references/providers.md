@@ -18,7 +18,7 @@ selected provider.
 | Provider | S4 | S3 | S2 | S1 | Can conduct |
 |---|---|---|---|---|---|
 | `claude` Claude Code | fable | opus | sonnet | haiku | yes |
-| `codex` Codex | gpt-6.2-astra (high) | gpt-6.2-astra (medium), else gpt-6.2-sol (high) | gpt-6.2-sol (medium) | gpt-6-luna (low) | yes |
+| `codex` Codex | gpt-6.3-astra (high) | gpt-6.3-astra (medium), else gpt-6.2-sol (high) | gpt-6.2-sol (medium) | gpt-6-luna (low) | yes |
 | `agy` Antigravity | Gemini 4 Carbon, else Neon | Gemini 4 Neon | Gemini 4 Neon (medium) | Gemini 4 Hydrogen | yes (app, IDE, CLI) |
 | `cursor` Cursor | — name one | — name one | Composer | Auto | no |
 | `kiro` Kiro | — name one | — name one | Auto | Auto | yes (IDE and CLI), on a named Opus-class model |
@@ -26,14 +26,15 @@ selected provider.
 - On Codex, Astra is the plan-and-review model as well as the decider: it is the model on a par
   with Opus. Decisions use high reasoning effort, planning and review medium. Sol builds. On an
   account without Astra (a ChatGPT login, for example) Sol at high effort stands in at S3 and is
-  briefed step by step. GPT-6.2 Astra and Sol (2026-11-17) are on paid plans; the newest Astra,
-  Sol and Luna an account lists is used, so GPT-6 Astra or 6.1 Sol still serve where 6.2 is
-  missing. Free and Go plans list only Luna, which then covers S1 and the other tiers drop.
+  briefed step by step. GPT-6.3 Astra (2026-12-11) and GPT-6.2 Sol (2026-11-17) are on paid
+  plans; the newest Astra, Sol and Luna an account lists is used, so an older Astra or Sol still
+  serves where the newest is missing. Free and Go plans list only Luna, which then covers S1 and the other tiers drop.
 - Antigravity is placed where Gemini is strong: Gemini 4 Neon (released 2026-11-18, on paid
   plans) plans, reviews, builds at medium effort and reads anything visual. Carbon decides where
   an account has it, otherwise Neon does. Mechanical work runs on Gemini 4 Hydrogen. Gemini 4
-  Argon and 3.8 Flash left personal plans on 2026-11-30 and 3.1 Pro in October 2026; an account
-  that still lists them (Enterprise, for example) gets them where Neon or Hydrogen is missing.
+  Argon was retired on 2026-11-30 and is never used, even where a listing still shows it. 3.8
+  Flash left personal plans the same day and 3.1 Pro in October 2026; an account that still
+  lists them (Enterprise, for example) gets them where Neon or Hydrogen is missing.
   The Orchestrator entries in `agy models` are agents, not models, and are never used. Flash-Lite class models are never used, and both tiers are rated a last resort: see
   `strengths.md`. Slugs are
   read from `agy models` during setup and matched by name.
@@ -53,7 +54,7 @@ Models differ in how much they want spelled out. Each tier of each provider has 
 | `structured` | named files, steps, output shape, boundaries | S2 on Claude (Sonnet), Antigravity (Neon), Cursor Composer |
 | `explicit` | every step in order, nothing implicit | GPT-6.2 Sol on Codex (S2, and S3 where it stands in for Astra), any Auto router |
 | `rules` | exact rule set with input/output examples, small batches, spot checks | S1 everywhere (Haiku, GPT-6 Luna, Gemini 4 Hydrogen) |
-| `peer` | the open question plus the evidence | S4 everywhere (Fable, GPT-6.2 Astra, Gemini 4 Carbon) |
+| `peer` | the open question plus the evidence | S4 everywhere (Fable, GPT-6.3 Astra, Gemini 4 Carbon) |
 
 - The Claude and OpenAI rows follow what those models are known to respond to best. The Gemini,
   Cursor and Kiro assignments are by analogy with their tier; change any of them with
@@ -201,8 +202,8 @@ host with `/agentack resume`; progress is in `docs/features/<slug>/status.md`.
 | Antigravity (app, IDE, CLI) | `~/.gemini/config/skills/agentack` | `/agentack` | CLI runs; Gemini workers need the `agy` CLI |
 | Kiro (IDE, CLI) | `~/.kiro/skills/agentack` | `/agentack` | CLI runs; Kiro workers need `kiro-cli` |
 
-The conductor should be on its host's S3 model or above: Opus, GPT-6.2 Astra, Gemini 4 Neon
-(Argon and 3.1 Pro are accepted where an account still has them). In Kiro, pick a named Opus-class model: Auto does not say which model
+The conductor should be on its host's S3 model or above: Opus, GPT-6.3 Astra, Gemini 4 Neon
+(3.1 Pro is accepted where an account still has it; Argon is retired and is not). In Kiro, pick a named Opus-class model: Auto does not say which model
 is conducting, so the check does not accept it.
 Antigravity and Kiro can load a skill by its description, so the description says the skill is
 for explicit `/agentack` calls only.

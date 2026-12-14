@@ -96,7 +96,7 @@ func fakeListing(name string, args []string) bool {
 			fakeSay(map[string]any{"id": msg["id"], "result": result})
 		}
 	case name == "agy" && first == "models":
-		for _, m := range fakeList("AGY_MODELS", "gemini-4-argon-medium,gemini-4-argon-high,gemini-3.8-flash-high,gemini-3.8-flash-low,gemini-3.5-flash-lite") {
+		for _, m := range fakeList("AGY_MODELS", "gemini-4-neon-medium,gemini-4-neon-high,gemini-3.8-flash-high,gemini-3.8-flash-low,gemini-3.5-flash-lite") {
 			fmt.Printf("%s\t%s\n", m, strings.ReplaceAll(m, "-", " "))
 		}
 	case name == "kiro-cli" && contains(args, "--list-models"):

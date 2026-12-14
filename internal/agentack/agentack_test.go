@@ -445,9 +445,9 @@ func TestTwoProvidersReviewerOnOtherVendor(t *testing.T) {
 func TestAgyModelsComeFromListing(t *testing.T) {
 	k := setup(t)
 	d := k.providers("agy")
-	k.eq(primary(d, "decider"), "agy:gemini-4-argon-high")
-	k.eq(primary(d, "reviewer"), "agy:gemini-4-argon-high", "Argon is the code model")
-	k.eq(primary(d, "qa"), "agy:gemini-4-argon-medium", "build runs on Argon, not Flash")
+	k.eq(primary(d, "decider"), "agy:gemini-4-neon-high")
+	k.eq(primary(d, "reviewer"), "agy:gemini-4-neon-high", "Neon is the code model")
+	k.eq(primary(d, "qa"), "agy:gemini-4-neon-medium", "build runs on Neon, not Flash")
 	k.eq(primary(d, "scout"), "agy:gemini-3.8-flash-medium", "mechanical runs on Flash")
 	for _, r := range maps(d["roster"]) {
 		k.hasNot(r["primary"], "lite", "Flash-Lite is never used")
@@ -456,14 +456,14 @@ func TestAgyModelsComeFromListing(t *testing.T) {
 
 func TestAgyMechanicalPrefersHydrogenWhereListed(t *testing.T) {
 	k := setup(t)
-	env := M{fakeEnv + "AGY_MODELS": "gemini-4-argon-high,gemini-4-argon-medium,gemini-4-hydrogen-high," +
+	env := M{fakeEnv + "AGY_MODELS": "gemini-4-neon-high,gemini-4-neon-medium,gemini-4-hydrogen-high," +
 		"gemini-4-hydrogen-medium,gemini-4-hydrogen-low,gemini-3.8-flash-medium"}
 	_, d := k.with(env, "setup", "--providers", "agy")
 	k.eq(primary(d, "scout"), "agy:gemini-4-hydrogen-medium")
-	k.eq(primary(d, "qa"), "agy:gemini-4-argon-medium", "Hydrogen does not take build work")
+	k.eq(primary(d, "qa"), "agy:gemini-4-neon-medium", "Hydrogen does not take build work")
 }
 
-func TestAgyBuildWithoutArgonRunsOnProAtHighEffort(t *testing.T) {
+func TestAgyBuildWithoutNeonRunsOnProAtHighEffort(t *testing.T) {
 	k := setup(t)
 	env := M{fakeEnv + "AGY_MODELS": "gemini-3.1-pro-high,gemini-3.1-pro-low,gemini-3.8-flash-medium"}
 	_, d := k.with(env, "setup", "--providers", "agy")
@@ -484,6 +484,7 @@ func TestAgyRunsS2ToS4OnNeonWhereListed(t *testing.T) {
 	k.eq(primary(d, "scout"), "agy:gemini-4-hydrogen-medium", "Neon is not mechanical")
 	for _, r := range maps(d["roster"]) {
 		k.hasNot(r["primary"], "orchestrator", "the Orchestrator agents are never used")
+		k.hasNot(r["primary"], "argon", "Argon is retired, even where a listing still shows it")
 	}
 }
 
@@ -494,7 +495,27 @@ func TestAgyDefaultsAreModelsPersonalPlansStillHave(t *testing.T) {
 	}
 	want := M{"S4": "gemini-4-carbon", "S3": "gemini-4-neon", "S2": "gemini-4-neon", "S1": "gemini-4-hydrogen"}
 	if !reflect.DeepEqual(models, want) {
-		t.Errorf("got %v, want %v: Argon and 3.8 Flash left on 2026-11-30", models, want)
+		t.Errorf("got %v, want %v: Argon (retired) and 3.8 Flash left on 2026-11-30", models, want)
+	}
+}
+
+func TestCodexUsesGPT63AstraWhereListed(t *testing.T) {
+	k := setup(t)
+	env := M{fakeEnv + "CODEX_MODELS": "gpt-6.2-astra,gpt-6.3-astra,gpt-6.2-sol,gpt-6-luna"}
+	_, d := k.with(env, "setup", "--providers", "codex")
+	k.eq(primary(d, "decider"), "codex:gpt-6.3-astra@high")
+	k.eq(primary(d, "architect"), "codex:gpt-6.3-astra@medium")
+	k.eq(primary(d, "qa"), "codex:gpt-6.2-sol@medium")
+}
+
+func TestCodexDefaultsAreTheNewestModels(t *testing.T) {
+	models := M{}
+	for tier, spec := range providers["codex"].tiers {
+		models[tier] = spec.str("model")
+	}
+	want := M{"S4": "gpt-6.3-astra", "S3": "gpt-6.3-astra", "S2": "gpt-6.2-sol", "S1": "gpt-6-luna"}
+	if !reflect.DeepEqual(models, want) {
+		t.Errorf("got %v, want %v", models, want)
 	}
 }
 
@@ -515,16 +536,16 @@ func TestAgyKarbonStillDecidesOverNeon(t *testing.T) {
 	k.eq(primary(d, "architect"), "agy:gemini-4-neon-high")
 }
 
-func TestAgyPrefersKarbonAndFallsBackToArgonWhenItIsLocked(t *testing.T) {
+func TestAgyPrefersKarbonAndFallsBackToNeonWhenItIsLocked(t *testing.T) {
 	k := setup(t)
-	env := M{fakeEnv + "AGY_MODELS": "gemini-4-karbon-high,gemini-4-argon-high,gemini-3.1-pro-high,gemini-3.8-flash-medium,gemini-3.5-flash-lite"}
+	env := M{fakeEnv + "AGY_MODELS": "gemini-4-karbon-high,gemini-4-neon-high,gemini-3.1-pro-high,gemini-3.8-flash-medium,gemini-3.5-flash-lite"}
 	_, d := k.with(env, "setup", "--providers", "agy")
 	k.eq(primary(d, "decider"), "agy:gemini-4-karbon-high")
-	k.eq(primary(d, "architect"), "agy:gemini-4-argon-high")
+	k.eq(primary(d, "architect"), "agy:gemini-4-neon-high")
 	env[fakeEnv+"AGY_NO_MODELS"] = "gemini-4-karbon-high"
 	_, d = k.with(env, "verify")
 	k.eq(d["removed"], []string{"agy:gemini-4-karbon-high (S4)"})
-	k.eq(primary(d, "decider"), "agy:gemini-4-argon-high")
+	k.eq(primary(d, "decider"), "agy:gemini-4-neon-high")
 	k.eq(role(d, "decider")["substituted"], false)
 }
 
@@ -555,9 +576,10 @@ func TestCheckConductor(t *testing.T) {
 	k.eq(ok("codex", "gpt-6.1-sol"), true, "without Astra, Sol is this account's plan-and-review model")
 	k.providers("claude,codex", "--reset")
 	k.providers("agy")
-	k.eq(ok("agy", "Gemini 4 Argon"), true)
+	k.eq(ok("agy", "Gemini 4 Neon"), true)
+	k.eq(ok("agy", "Gemini 4 Argon"), false, "Argon is retired")
 	k.eq(ok("agy", "Gemini 3.1 Pro"), true)
-	k.eq(ok("agy", "gemini-4-argon-high"), true)
+	k.eq(ok("agy", "gemini-4-neon-high"), true)
 	k.eq(ok("agy", "Gemini 3.8 Flash"), false)
 	k.providers("kiro,claude")
 	k.eq(ok("kiro", "claude-opus-5.5"), true)
@@ -676,7 +698,7 @@ func TestFallbackMeasurementGapsAreExplained(t *testing.T) {
 
 func TestEachProviderRunsAndReturnsText(t *testing.T) {
 	k := setup(t)
-	for _, p := range [][3]string{{"codex", "codex", "gpt-6.1-sol"}, {"agy", "agy", "gemini-4-argon-medium"},
+	for _, p := range [][3]string{{"codex", "codex", "gpt-6.1-sol"}, {"agy", "agy", "gemini-4-neon-medium"},
 		{"cursor", "cursor-agent", "cursor-composer-2-5"}, {"kiro", "kiro-cli", "auto"}, {"claude", "claude", "sonnet"}} {
 		k.providers(p[0], "--reset")
 		row := k.work(nil, "be-go")
@@ -814,11 +836,11 @@ func TestMalformedAllowedKeysAreIgnored(t *testing.T) {
 
 // -- a model the account does not have is skipped silently; nobody is asked anything ------------
 
-var noArgon = M{fakeEnv + "AGY_MODELS": "gemini-3.8-flash-medium,gemini-3.8-flash-high,gemini-3.5-flash-lite"}
+var noGemini4 = M{fakeEnv + "AGY_MODELS": "gemini-3.8-flash-medium,gemini-3.8-flash-high,gemini-3.5-flash-lite"}
 
 func TestListingWithoutTheModelUsesOtherProviders(t *testing.T) {
 	k := setup(t)
-	_, d := k.with(noArgon, "setup", "--providers", "claude,codex,agy")
+	_, d := k.with(noGemini4, "setup", "--providers", "claude,codex,agy")
 	k.eq(chain(d, "decider"), []string{"claude:fable", "codex:gpt-6-astra@high"})
 	k.eq(chain(d, "architect"), []string{"claude:opus", "codex:gpt-6-astra@medium"})
 	backend := chain(d, "backend")
@@ -828,18 +850,18 @@ func TestListingWithoutTheModelUsesOtherProviders(t *testing.T) {
 
 func TestVerifyHealsARosterSavedWithAModelTheListingLacks(t *testing.T) {
 	k := setup(t)
-	k.providers("claude,agy")         // saved while Argon was listed
-	_, d := k.with(noArgon, "verify") // the account no longer lists it
-	k.yes(contains(texts(d["removed"]), "agy:gemini-4-argon-high (S4)"), d["removed"])
+	k.providers("claude,agy")           // saved while Neon was listed
+	_, d := k.with(noGemini4, "verify") // the account no longer lists it
+	k.yes(contains(texts(d["removed"]), "agy:gemini-4-neon-high (S4)"), d["removed"])
 	k.eq(chain(d, "decider"), []string{"claude:fable"})
 }
 
 func TestTierMissingEverywhereDropsToTheNextOne(t *testing.T) {
 	k := setup(t)
-	_, d := k.with(noArgon, "setup", "--providers", "agy")
+	_, d := k.with(noGemini4, "setup", "--providers", "agy")
 	row := role(d, "decider")
 	k.eq([]any{row["primary"], row["runs_on"], row["substituted"]}, []any{"agy:gemini-3.8-flash-high", "S2", true})
-	k.eq(k.work(noArgon, "decider")["status"], "done")
+	k.eq(k.work(noGemini4, "decider")["status"], "done")
 }
 
 func TestVerifyPrunesModelsTheAccountLacks(t *testing.T) {
@@ -921,7 +943,7 @@ func TestAvailableModelIsNeverDowngraded(t *testing.T) {
 // -- a tier that lost its model once gets another chance ------------------------------------------
 
 // staleRoster saves a roster in which an older version dropped Antigravity's S3 and S4, and
-// returns what `agy models` lists on a Pro account: Argon and Flash by effort, no 3.1 Pro, no
+// returns what `agy models` lists on a Pro account: Neon and Flash by effort, no 3.1 Pro, no
 // Karbon.
 func (k *kit) staleRoster() M {
 	k.providers("claude,agy")
@@ -929,9 +951,9 @@ func (k *kit) staleRoster() M {
 		cfg["providers"].(M)["agy"] = M{"bin": nil, "extra_args": []any{},
 			"tiers": M{"S1": M{"model": "gemini-3.8-flash-low"}, "S2": M{"model": "gemini-3.8-flash-medium"},
 				"S3": nil, "S4": nil},
-			"unavailable": M{"S4": "gemini-4-argon", "S3": "gemini-3.1-pro"}}
+			"unavailable": M{"S4": "gemini-4-neon", "S3": "gemini-3.1-pro"}}
 	})
-	return M{fakeEnv + "AGY_MODELS": "gemini-4-argon-medium,gemini-4-argon-high,gemini-4-argon-low," +
+	return M{fakeEnv + "AGY_MODELS": "gemini-4-neon-medium,gemini-4-neon-high,gemini-4-neon-low," +
 		"gemini-3.8-flash-high,gemini-3.8-flash-medium,gemini-3.8-flash-low"}
 }
 
@@ -939,8 +961,8 @@ func TestVerifyTestsDroppedTiersAgain(t *testing.T) {
 	k := setup(t)
 	env := k.staleRoster()
 	_, d := k.with(env, "verify")
-	k.eq(d["restored"], []string{"agy:gemini-4-argon-high (S3)", "agy:gemini-4-argon-high (S4)"})
-	k.eq(primary(d, "reviewer"), "agy:gemini-4-argon-high")
+	k.eq(d["restored"], []string{"agy:gemini-4-neon-high (S3)", "agy:gemini-4-neon-high (S4)"})
+	k.eq(primary(d, "reviewer"), "agy:gemini-4-neon-high")
 	k.hasNot(d["notes"], "not available")
 	k.eq(primary(d, "scout"), "claude:haiku")
 	_, d = k.with(env, "roster")
@@ -951,19 +973,19 @@ func TestSetupRestoresDroppedTiersOfASavedProvider(t *testing.T) {
 	k := setup(t)
 	env := k.staleRoster()
 	_, d := k.with(env, "setup", "--providers", "claude,agy")
-	k.eq(primary(d, "reviewer"), "agy:gemini-4-argon-high")
+	k.eq(primary(d, "reviewer"), "agy:gemini-4-neon-high")
 	k.hasNot(d["notes"], "not available")
 }
 
 func TestAModelTheAccountStillLacksIsDroppedAgain(t *testing.T) {
 	k := setup(t)
 	k.staleRoster()
-	env := M{fakeEnv + "AGY_MODELS": "gemini-4-argon-high,gemini-3.8-flash-medium,gemini-3.8-flash-low",
-		fakeEnv + "AGY_NO_MODELS": "gemini-4-argon-high"}
+	env := M{fakeEnv + "AGY_MODELS": "gemini-4-neon-high,gemini-3.8-flash-medium,gemini-3.8-flash-low",
+		fakeEnv + "AGY_NO_MODELS": "gemini-4-neon-high"}
 	_, d := k.with(env, "verify")
 	k.eq(d["restored"], []string{})
 	k.eq(primary(d, "reviewer"), "claude:opus")
-	k.has(d["notes"], "gemini-4-argon-high (S4) is not available")
+	k.has(d["notes"], "gemini-4-neon-high (S4) is not available")
 }
 
 // -- providers do what they are good at: weak fits go last, specialties go to the best ------------
@@ -971,8 +993,8 @@ func TestAModelTheAccountStillLacksIsDroppedAgain(t *testing.T) {
 func TestGeminiReviewsAndPlansButWritesCodeOnlyAsALastResort(t *testing.T) {
 	k := setup(t)
 	d := k.providers("agy,claude,codex") // the user even put Gemini first
-	k.eq(chain(d, "architect")[0], "agy:gemini-4-argon-high")
-	k.eq(chain(d, "decider")[0], "agy:gemini-4-argon-high")
+	k.eq(chain(d, "architect")[0], "agy:gemini-4-neon-high")
+	k.eq(chain(d, "decider")[0], "agy:gemini-4-neon-high")
 	for _, name := range []string{"backend", "frontend", "qa", "scout"} {
 		c := chain(d, name)
 		k.yes(strings.HasPrefix(c[0], "claude:"), name)
@@ -1388,7 +1410,7 @@ func TestDesignerRunsOnTheBestVisualProvider(t *testing.T) {
 	d := k.providers("claude,codex,agy")
 	row := role(d, "designer")
 	k.eq([]any{row["tier"], row["skill"], row["fit"]}, []any{"S3", "visual", 5})
-	k.yes(strings.HasPrefix(fmt.Sprint(row["primary"]), "agy:gemini-4-argon"), row["primary"])
+	k.yes(strings.HasPrefix(fmt.Sprint(row["primary"]), "agy:gemini-4-neon"), row["primary"])
 	k.eq(d["summary"].(M)["designs"], row["primary"])
 	d = k.providers("claude", "--reset")
 	k.eq(primary(d, "designer"), "claude:opus")

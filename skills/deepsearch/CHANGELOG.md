@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semantic Ve
 ## [Unreleased]
 
 ### Changed
+- Codex's `top` and `deep` default to GPT-6.3 Astra (released 2026-12-11); the newest Astra an
+  account lists is still preferred
+- Gemini 4 Argon is retired (2026-11-30) and is never used, even where `agy models` still lists it
 - The helper is rewritten in Go and is part of the skillbook program (`skillbook deepsearch …`).
   The skill no longer needs Python and runs on Windows as well as macOS and Linux. Commands,
   flags, JSON and the files of a run are the same: the old Python tests passed against the new

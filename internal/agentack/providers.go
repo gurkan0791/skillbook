@@ -78,7 +78,7 @@ var styleGuide = map[string]guide{
 			"stays unchanged and goes in your Skipped list.",
 	},
 	"peer": {
-		writtenFor: "the strongest model (Fable, GPT-6 Astra, Gemini 4 Argon)",
+		writtenFor: "the strongest model (Fable, GPT-6.3 Astra, Gemini 4 Carbon)",
 		write: []string{"the open question and why it is hard to reverse",
 			"the evidence, gathered beforehand by cheaper roles, each fact with its source",
 			"the options so far and what is still unknown; no steps and no exploration chores"},
